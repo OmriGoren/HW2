@@ -207,6 +207,10 @@ public class BigramModel {
         String line;
         while ((line = countsReader.readLine()) != null)
         {
+            if (line.isEmpty())
+            {
+                continue;
+            }
             String[] parts = line.split(":");
             String[] indices = parts[0].split(",");
             int i = Integer.parseInt(indices[0]);
