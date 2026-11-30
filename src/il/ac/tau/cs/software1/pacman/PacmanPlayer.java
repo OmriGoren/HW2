@@ -50,13 +50,6 @@ public class PacmanPlayer extends PacmanGameObject {
 
 				bonus.getTransformComponent().position = inventoryComponent.getInventoryPosition();
 			}
-			// TODO (Question 9): replace the two lines below.
-			// Instead of eating (destroying) the bonus, the player should stash it in the inventory,
-			// but only if it is not too heavy to carry. See the assignment for the exact rules.
-			
-			
-			// Hint: every PacmanBonus is also a Collectible
-			Collectible collectible = (Collectible) other;
 		}
 	}
 	

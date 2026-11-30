@@ -164,6 +164,7 @@ public class BigramModel {
             vocWriter.write(i+","+mVocabulary[i] + System.lineSeparator());
         }
 
+        boolean wroteCount = false;
         for (int i=0; i < mBigramCounts.length; i++) 
         {
             for (int j=0; j < mBigramCounts[i].length; j++) 
@@ -171,8 +172,13 @@ public class BigramModel {
                 if (mBigramCounts[i][j] > 0) 
                 {
                     countsWriter.write(i+","+j+":"+mBigramCounts[i][j] + System.lineSeparator());
+                    wroteCount = true;
                 }
             }
+        }
+        if (!wroteCount)
+        {
+            countsWriter.newLine();
         }
         vocWriter.close();
         countsWriter.close();
@@ -192,7 +198,9 @@ public class BigramModel {
         String[] vocabulary = new String[Integer.parseInt(vocReader.readLine().split(" ")[0])];
         for (int i=0; i < vocabulary.length; i++) 
         {
-            vocabulary[i] = vocReader.readLine().split(",")[1];
+            String line = vocReader.readLine();
+            int commaIndex = line.indexOf(',');
+            vocabulary[i] = line.substring(commaIndex + 1);
         }
 
         int[][] counts = new int[vocabulary.length][vocabulary.length];
@@ -220,7 +228,7 @@ public class BigramModel {
      */
     public boolean isLegalSentence(String sentence)
     {
-        if (sentence=="") 
+        if (sentence.isEmpty()) 
             return true;
         String[] words = sentence.split(" ");
         if (words.length == 1) 
